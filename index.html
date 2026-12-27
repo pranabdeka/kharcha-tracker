@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kharcha Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f9fc;color:#0f1f38}
+.app{display:grid;grid-template-columns:210px 1fr 340px;height:100vh}
+.side{background:#fbfdff;border-right:1px solid #e3eaf2;padding:22px 16px;display:flex;flex-direction:column}.logo{font-size:25px;font-weight:800;line-height:1.05;color:#0b2a52}.logo span{color:#1677ff;display:block}.logo small{font-size:10px;letter-spacing:2px;color:#7a8798;font-weight:600}
+.nav{margin-top:38px;display:grid;gap:6px}.nav a{padding:11px 12px;border-radius:9px;color:#24344d;text-decoration:none;font-size:14px}.nav a.active{background:#eaf2ff;color:#1677ff;font-weight:700;border-left:4px solid #1677ff}
+.stay{margin-top:auto;background:#eef5ff;border:1px solid #d7e6fb;border-radius:14px;padding:16px}.stay b{font-size:17px}.stay p,.muted{color:#6b7a8d;font-size:13px;line-height:1.45}.profile{margin-top:18px;font-size:13px}.profile b{display:block}
+main{padding:22px;overflow:auto}.top{display:flex;justify-content:space-between;gap:16px;align-items:start}h1{margin:0;font-size:30px;letter-spacing:-.5px}.sub{color:#6b7a8d;margin:5px 0 18px}.tools{display:flex;gap:10px}.pill{background:#fff;border:1px solid #dbe4ef;border-radius:9px;padding:10px 13px;font-size:13px}
+.grid2{display:grid;grid-template-columns:1.25fr .9fr;gap:14px}.card{background:#fff;border:1px solid #e0e8f1;border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,31,56,.03)}
+.big{font-size:42px;font-weight:800;letter-spacing:-1px;margin:8px 0}.green{color:#159947}.badge{display:inline-block;background:#e7f7ee;color:#159947;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;border-top:1px solid #edf1f6;padding-top:14px}.stats b{display:block;font-size:18px;margin-top:4px}
+.bar{height:8px;background:#e8edf3;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#1677ff;border-radius:99px}
+.section{margin-top:14px}.chartgrid{display:grid;grid-template-columns:1.25fr .95fr;gap:14px}.card h3{margin:0 0 4px;font-size:17px}
+.legend div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+.budgetrow{display:grid;grid-template-columns:150px 150px 1fr 45px;gap:12px;align-items:center;padding:8px 0;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#7a8798;font-weight:600;padding:10px 6px;border-bottom:1px solid #edf1f6}td{padding:11px 6px;border-bottom:1px solid #edf1f6}.tag{background:#eef4ff;color:#315f9f;padding:4px 8px;border-radius:6px}
+.chat.hidden{display:none}.showchat{position:fixed;right:18px;bottom:18px;z-index:20;display:none}.chat{background:#fbfdff;border-left:1px solid #e3eaf2;display:flex;flex-direction:column}.chathead{padding:18px;border-bottom:1px solid #e6edf5}.chathead b{font-size:17px}
+.msgs{flex:1;overflow:auto;padding:16px}.suggest{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dbe4ef;border-radius:10px;padding:11px 12px;margin:0 0 9px;color:#24344d;cursor:pointer}
+.msg{max-width:90%;padding:11px 13px;border-radius:14px;margin:10px 0;line-height:1.45;font-size:14px}.bot{background:#fff;border:1px solid #e0e8f1}.me{margin-left:auto;background:#1677ff;color:#fff}
+.confirm select{width:100%;padding:8px;margin:4px 0 8px;border:1px solid #ccd8e6;border-radius:8px}.confirm label{font-size:12px;color:#6b7a8d}
+button.primary{border:0;border-radius:9px;padding:10px 14px;background:#1677ff;color:#fff;cursor:pointer;font-weight:700}button.secondary{border:0;border-radius:9px;padding:10px 14px;background:#e8eef6;color:#24344d;cursor:pointer}
+.inputbar{display:flex;gap:8px;padding:12px;border-top:1px solid #e3eaf2}.inputbar input{flex:1;padding:12px;border:1px solid #ccd8e6;border-radius:10px;font-size:15px;min-width:0}
+@media(max-width:1100px){.app{grid-template-columns:170px 1fr}.chat{grid-column:1/-1;height:70vh;border-left:0}}
+@media(max-width:760px){.app{display:block;height:auto}.side{display:block;border-right:0;border-bottom:1px solid #e3eaf2;padding:12px}.logo{font-size:19px}.logo span{display:inline}.logo small{display:none}.nav{display:flex;overflow-x:auto;margin-top:12px;padding-bottom:4px}.nav a{white-space:nowrap;padding:8px 10px}.stay,.profile{display:none}main{padding:14px}.top{display:block}.tools{flex-wrap:wrap;margin-top:12px}.tools .pill{flex:1;min-width:130px}h1{font-size:24px}.big{font-size:34px}.grid2,.chartgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.budgetrow{grid-template-columns:110px 1fr 40px}.budgetrow .amt{display:none}.chat{height:75vh}}
+</style></head><body><div class="app">
+<aside class="side"><div class="logo">▣ Kharcha <span>Tracker</span><small>PERSONAL FINANCE</small></div>
+<nav class="nav"><a class="active" href="#" onclick="showPage('Dashboard',this);return false">▦ Dashboard</a><a href="#" onclick="showPage('Transactions',this);return false">☰ Transactions</a><a href="#" onclick="showPage('Budgets',this);return false">▤ Budgets</a><a href="#" onclick="showPage('Insights',this);return false">◩ Insights</a><a href="#" onclick="showPage('Trends',this);return false">↗ Trends</a><a href="#" onclick="showPage('Goals',this);return false">◎ Goals</a><a href="#" onclick="showPage('Accounts',this);return false">▭ Accounts</a><a href="#" onclick="showPage('Recurring',this);return false">⇄ Recurring</a><a href="#" onclick="showPage('Settings',this);return false">⚙ Settings</a></nav>
+<div class="stay"><b>Stay on track</b><p id="stayText">Add expenses in chat and watch your trend here.</p><button class="secondary" onclick="exportCSV()">Export CSV</button></div>
+<div class="profile"><b>Pranab</b><span class="muted">Personal tracker</span></div></aside>
+
+<main><div id="dashboardPage"><div class="top"><div><h1 id="greet">Good morning, Pranab</h1><p class="sub" id="sub"></p></div><div class="tools"><input class="pill" type="month" id="monthPicker" onchange="setMonth(this.value)"><input class="pill" type="date" id="fromDate" title="From date" onchange="setRange()"><span class="muted">to</span><input class="pill" type="date" id="toDate" title="To date" onchange="setRange()"><button class="pill" onclick="clearRange()" title="Clear date range">Clear</button><input class="pill" id="searchBox" placeholder="Search transactions…" oninput="searchTx(this.value)"><button class="pill" onclick="alerts()" title="Budget alerts">🔔</button></div></div>
+
+<div class="grid2"><section class="card"><span class="muted" id="totalLabel">Total Spent</span><div class="big" id="monthTotal">₹0</div><span class="badge" id="vsBadge">— vs last month</span>
+<div class="stats"><div><span class="muted">Daily Avg</span><b id="dailyAvg">₹0</b></div><div><span class="muted">Highest Day</span><b id="highest">₹0</b></div><div><span class="muted">Transactions</span><b id="txCount">0</b></div><div><span class="muted">Today</span><b id="todayTotal">₹0</b></div></div></section>
+
+<section class="card"><span class="muted">Income</span><div class="big green" id="income" title="Click to edit" style="cursor:pointer">+ ₹0</div><span class="muted">Click income to edit monthly amount</span>
+<div style="margin-top:22px"><span class="muted">Remaining Budget</span><div style="font-size:24px;font-weight:800;margin:6px 0" id="remaining">₹0</div><div class="bar"><i id="remainBar" style="width:0%"></i></div></div></section></div>
+
+<div class="chartgrid section"><section class="card"><h3>Daily Spending</h3><span class="muted">Amount spent per day (₹)</span><div id="trend"></div></section>
+<section class="card"><h3>Spending by Category</h3><span class="muted" id="catMonth"></span><div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;margin-top:10px"><div id="donut"></div><div class="legend" id="legend"></div></div></section></div>
+
+<section class="card section"><h3>Daily Spending Heatmap</h3><span class="muted" id="heatMonth"></span><div id="heatmap" style="margin-top:12px"></div></section>
+
+
+<section class="card section"><div style="display:flex;justify-content:space-between"><h3>Recent Transactions</h3><a href="#" onclick="exportCSV();return false" style="color:#1677ff;text-decoration:none;font-size:13px">Export →</a></div>
+<table><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="recent"></tbody></table></section>
+</div><section id="pageView" class="card" style="display:none"></section><p class="muted">Prototype data stays in this browser. Transfers excluded from totals.</p></main>
+
+<aside class="chat"><div class="chathead" style="display:flex;justify-content:space-between;align-items:start"><div><b>✦ AI Finance Assistant</b><div class="muted">Ask about your spending, or type 100 momo</div></div><button class="secondary" title="Hide chat" onclick="toggleChat(true)">› Hide</button></div>
+<div class="msgs" id="msgs">
+<button class="suggest" onclick="ask('food')">🍴 How much did I spend on food?</button>
+<button class="suggest" onclick="ask('top')">▤ Show my top expenses</button>
+<button class="suggest" onclick="ask('save')">💡 Ways to save this month</button>
+</div>
+<form class="inputbar" onsubmit="send(event)"><input id="inp" placeholder="100 momo" autocomplete="off"><button class="primary">➤</button></form>
+<div class="muted" style="text-align:center;padding:0 0 10px">Check category before saving.</div></aside></div><button id="showChat" class="primary showchat" onclick="toggleChat(false)">✦ Chat</button>
+
+<div id="lock" style="position:fixed;inset:0;background:#f7f9fc;z-index:99;display:grid;place-items:center"><div class="card" style="width:min(360px,90vw);text-align:center"><h2>🔒 Kharcha Tracker</h2><p class="muted">Enter secret code</p><input id="lockSecret" type="password" class="pill" style="width:100%;text-align:center" placeholder="Secret code" onkeydown="if(event.key==='Enter')unlock()"><p><button class="primary" style="width:100%" onclick="unlock()">Unlock</button></p><p class="muted" id="lockMsg"></p></div></div>
+<script>
+const SYNC_URL='https://script.google.com/macros/s/AKfycbyDUMA4AuYUuv_OWJ2-dCYIssB9apFUXcvPFEn5GrGiDArbOgD70mVvy0bYVgvXj5SqWA/exec',SYNC_SECRET='';const KEY='expenseTrackerV1',INC='expenseIncome';let entries=JSON.parse(localStorage.getItem(KEY)||'[]');entries.forEach(x=>{if(x.account==='Bank 1')x.account='HDFC';if(x.account==='Credit Card')x.account='HDFC Credit Card'});let pending=null;
+const cats=['Food','Travel/Metro','Shopping','Bills','Subscriptions','Gifts','Health','Other','Stay/Vacation','Transfer-excluded'];
+let accts=['HDFC Credit Card','HDFC','Kotak','SBI','Cash'],modes=['UPI','Card','Cash','NetBanking','Auto-debit'];
+let budget=JSON.parse(localStorage.getItem('expenseBudgets')||'{"Food":14000,"Shopping":10000,"Travel/Metro":8000,"Bills":7000,"Subscriptions":2000,"Gifts":3000,"Health":3000,"Other":4000,"Unknown":2000}');
+const colors=['#1677ff','#5b9bd5','#8ec5e8','#b9d9f2','#d6eaf8','#22a06b','#f59e0b','#ef4444','#8b5cf6','#64748b'];
+const rules=[['Food',/momo|food|lunch|dinner|breakfast|coffee|tea|pizza|burger|restaurant|swiggy|zomato|grocery|milk|snack/i],['Travel/Metro',/metro|petrol|diesel|uber|ola|auto|bus|train|flight|cab|fuel|toll|irctc/i],['Shopping',/amazon|flipkart|myntra|shirt|shoes|clothes|shopping|zepto|blinkit|dmart/i],['Bills',/electricity|rent|water|broadband|wifi|mobile recharge|recharge|bill|bescom/i],['Subscriptions',/netflix|spotify|prime|youtube|subscription|icloud/i],['Gifts',/gift|birthday|flowers|teddy|chocolate/i],['Health',/medicine|doctor|hospital|pharmacy|medical/i],['Transfer-excluded',/transfer|self transfer|card bill/i]];
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const now=new Date();let rangeFrom='',rangeTo='';let viewDate=new Date(now.getFullYear(),now.getMonth(),1),monKey=viewDate.toISOString().slice(0,7),monthName=viewDate.toLocaleString('en-IN',{month:'long',year:'numeric'});
+greet.textContent=(now.getHours()<12?'Good morning':now.getHours()<17?'Good afternoon':'Good evening')+', Pranab';
+sub.textContent=`Here's a clear look at your money in ${monthName}.`;monthPicker.value=monKey;catMonth.textContent=monthName;heatMonth.textContent=monthName+' · Amount spent per day';totalLabel.textContent='Total Spent in '+now.toLocaleString('en-IN',{month:'long'});
+income.onclick=()=>{const v=prompt('Monthly income ₹',localStorage.getItem(INC)||'');if(v!==null){localStorage.setItem(INC,+v||0);render()}};
+function parse(text){const m=text.match(/(\d+(?:\.\d+)?)/);if(!m)return null;let note=text.replace(m[0],'').replace(/₹|rs\.?/gi,'').trim(),category='Unknown';
+const learned=JSON.parse(localStorage.getItem('expenseLearned')||'{}'),key=note.toLowerCase().trim();if(learned[key])category=learned[key];else{const w=key.split(/\s+/).find(w=>learned[w]);if(w)category=learned[w];else for(const[c,r]of rules)if(r.test(note)){category=c;break}}let account='HDFC Credit Card',mode='UPI';
+if(/upi/i.test(note)){account='HDFC';mode='UPI'}if(/cash/i.test(note)){account='Cash';mode='Cash'}if(/card/i.test(note)&&!/card bill/i.test(note)){account='HDFC Credit Card';mode='Card'}
+note=note.replace(/\b(cash|card|upi)\b/gi,'').trim()||category;return{amount:+m[1],note,category,account,mode,date:now.toISOString().slice(0,10)}}
+function addMsg(html,cls='bot'){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function opts(list,val){return list.map(x=>`<option ${x===val?'selected':''}>${x}</option>`).join('')}
+function send(e){e.preventDefault();const text=inp.value.trim();if(!text)return;inp.value='';addMsg(text,'me');pending=parse(text);
+if(!pending){addMsg('Amount not found. Try <b>100 momo</b>');return}
+addMsg(`<div class="confirm">${pending.category==='Unknown'?'Category unsure — please choose before saving.':'Check before saving:'}<br><b>${fmt(pending.amount)} — ${pending.note}</b>
+<label>Category</label><select id="pCat">${opts(cats,pending.category)}</select><label>Account</label><select id="pAcct">${opts(accts,pending.account)}</select>
+<label>Mode</label><select id="pMode">${opts(modes,pending.mode)}</select><button class="primary" onclick="savePending(this)">Save</button> <button class="secondary" onclick="this.closest('.msg').remove();pending=null">Cancel</button></div>`)}
+function savePending(btn){pending.category=pCat.value;const learned=JSON.parse(localStorage.getItem('expenseLearned')||'{}');learned[pending.note.toLowerCase().trim()]=pending.category;pending.note.toLowerCase().split(/\s+/).forEach(w=>{if(w.length>2)learned[w]=pending.category});localStorage.setItem('expenseLearned',JSON.stringify(learned));pending.account=pAcct.value;pending.mode=pMode.value;entries.unshift(pending);localStorage.setItem(KEY,JSON.stringify(entries));
+const _u=localStorage.getItem('syncUrl')||SYNC_URL,_k=localStorage.getItem('syncSecret')||SYNC_SECRET;if(_u.startsWith('http')){const u=_u,k=_k;fetch(u,{method:'POST',body:JSON.stringify({secret:k,action:'replace',entries})}).catch(()=>{})}btn.closest('.msg').innerHTML=`Saved ✓ <b>${fmt(pending.amount)} ${pending.note}</b> · ${pending.category}`;pending=null;render()}
+function ask(type){const m=entries.filter(x=>x.date.startsWith(monKey)&&x.category!=='Transfer-excluded');
+if(type==='food'){const v=m.filter(x=>x.category==='Food').reduce((a,x)=>a+x.amount,0);addMsg(`You spent <b>${fmt(v)}</b> on Food this month.`)}
+if(type==='top'){addMsg(m.length?'Top expenses:<br>'+[...m].sort((a,b)=>b.amount-a.amount).slice(0,3).map(x=>`${x.note} — <b>${fmt(x.amount)}</b>`).join('<br>'):'No expenses yet. Type <b>100 momo</b>.')}
+if(type==='save'){const map={};m.forEach(x=>map[x.category]=(map[x.category]||0)+x.amount);const top=Object.entries(map).sort((a,b)=>b[1]-a[1])[0];addMsg(top?`Biggest category is <b>${top[0]}</b> at ${fmt(top[1])}. Cutting it 10% saves about ${fmt(top[1]*.1)}.`:'Add a few expenses first, then I can spot savings.')}}
+function del(i){entries.splice(i,1);localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function render(){const inc=+localStorage.getItem(INC)||0,m=entries.filter(x=>(rangeFrom&&rangeTo?x.date>=rangeFrom&&x.date<=rangeTo:x.date.startsWith(monKey))&&x.category!=='Transfer-excluded'),total=m.reduce((a,x)=>a+x.amount,0);
+const last=new Date(now.getFullYear(),now.getMonth()-1,1).toISOString().slice(0,7),lastTotal=entries.filter(x=>x.date.startsWith(last)&&x.category!=='Transfer-excluded').reduce((a,x)=>a+x.amount,0);
+monthTotal.textContent=fmt(total);income.textContent='+ '+fmt(inc);remaining.textContent=fmt(Math.max(0,inc-total))+(inc?` of ${fmt(inc)}`:'');
+remainBar.style.width=inc?Math.max(0,Math.min(100,(inc-total)/inc*100))+'%':'0%';
+vsBadge.textContent=lastTotal?`${total<=lastTotal?'↓':'↑'} ${Math.abs((total-lastTotal)/lastTotal*100).toFixed(1)}% ${total<=lastTotal?'less':'more'} than last month`:'No last-month data yet';
+dailyAvg.textContent=fmt(total/Math.max(1,monKey===now.toISOString().slice(0,7)?now.getDate():new Date(viewDate.getFullYear(),viewDate.getMonth()+1,0).getDate()));txCount.textContent=m.length;todayTotal.textContent=fmt(m.filter(x=>x.date===now.toISOString().slice(0,10)).reduce((a,x)=>a+x.amount,0));
+const days=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,0).getDate(),daily=Array(days).fill(0);m.forEach(x=>daily[+x.date.slice(8,10)-1]+=x.amount);
+highest.textContent=fmt(Math.max(0,...daily));heatmapRender(daily);const max=Math.max(100,...daily),pts=daily.map((v,i)=>`${35+i/(days-1)*540},${155-v/max*125}`).join(' ');
+trend.innerHTML=`<svg viewBox="0 0 600 185" style="width:100%"><polygon points="35,155 ${pts} 575,155" fill="#eaf2ff"/><polyline points="${pts}" fill="none" stroke="#1677ff" stroke-width="3"/><line x1="35" y1="155" x2="575" y2="155" stroke="#dbe4ef"/><text x="0" y="35" font-size="11" fill="#7a8798">${fmt(max)}</text><text x="35" y="178" font-size="11" fill="#7a8798">1 ${viewDate.toLocaleString('en-IN',{month:'short'})}</text><text x="535" y="178" font-size="11" fill="#7a8798">${days} ${viewDate.toLocaleString('en-IN',{month:'short'})}</text></svg>`;
+const map={};m.forEach(x=>map[x.category]=(map[x.category]||0)+x.amount);let start=0,segs='';
+Object.entries(map).sort((a,b)=>b[1]-a[1]).forEach(([k,v],i)=>{const pct=total?v/total*100:0;segs+=`${colors[i%colors.length]} ${start}% ${start+pct}%,`;start+=pct});
+donut.innerHTML=total?`<div style="width:165px;height:165px;border-radius:50%;background:conic-gradient(${segs.slice(0,-1)});display:grid;place-items:center;margin:auto"><div style="width:96px;height:96px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center"><span><b>${fmt(total)}</b><br><span class="muted">Total</span></span></div></div>`:'<span class="muted">No data yet</span>';
+legend.innerHTML=Object.entries(map).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>`<div><span><i class="dot" style="background:${colors[i%colors.length]}"></i>${k}</span><b>${fmt(v)} <span style="color:#1677ff">${total?Math.round(v/total*100):0}%</span></b></div>`).join('')||'<span class="muted">Add an expense →</span>';
+if(document.getElementById('budgets'))budgets.innerHTML=Object.entries(budget).map(([k,b])=>{const v=map[k]||0,pct=Math.min(100,v/b*100);return `<div class="budgetrow"><span>${k}</span><span class="amt"><b>${fmt(v)}</b> of ${fmt(b)}</span><div class="bar"><i style="width:${pct}%;background:${pct>90?'#ef4444':'#1677ff'}"></i></div><span>${Math.round(v/b*100)}%</span></div>`}).join('');
+recent.innerHTML=entries.slice(0,8).map((x,i)=>`<tr><td><b>${x.note}</b><br><span class="muted">${x.account} · ${x.mode}</span></td><td><span class="tag">${x.category}</span></td><td>${x.date}</td><td><b>- ${fmt(x.amount)}</b></td><td><button class="secondary" style="padding:5px 8px" onclick="del(${i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Type 100 momo in chat →</td></tr>';
+if(document.getElementById('catTrendTable'))catTrend();stayText.textContent=total?`Top category: ${Object.entries(map).sort((a,b)=>b[1]-a[1])[0][0]}. Keep logging daily.`:'Add expenses in chat and watch your trend here.'}
+function exportCSV(){const rows=[['Date','Amount','Category','Account','Mode','Note'],...entries.map(x=>[x.date,x.amount,x.category,x.account,x.mode,x.note])];
+const csv=rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='expenses.csv';a.click()}
+
+function showPage(name,el){document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));el.classList.add('active');
+const dash=name==='Dashboard';dashboardPage.style.display=dash?'block':'none';pageView.style.display=dash?'none':'block';if(dash){render();return}
+const m=entries.filter(x=>x.date.startsWith(monKey)&&x.category!=='Transfer-excluded'),total=m.reduce((a,x)=>a+x.amount,0),map={};m.forEach(x=>map[x.category]=(map[x.category]||0)+x.amount);
+if(name==='Transactions')pageView.innerHTML=`<h1>Transactions</h1><p class="sub">All saved entries</p><table><thead><tr><th>Transaction</th><th>Category</th><th>Account</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody>${entries.map((x,i)=>`<tr><td><b>${x.note}</b></td><td><span class="tag">${x.category}</span></td><td>${x.account} · ${x.mode}</td><td>${x.date}</td><td><b>${fmt(x.amount)}</b></td><td><button class="secondary" onclick="del(${i});showPage('Transactions',document.querySelectorAll('.nav a')[1])">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No entries yet</td></tr>'}</tbody></table>`;
+if(name==='Budgets')pageView.innerHTML=`<h1>Budgets</h1><p class="sub">Monthly category limits</p>`+Object.entries(budget).map(([k,b])=>{const v=map[k]||0;return `<div class="budgetrow"><span>${k}</span><span class="amt"><b>${fmt(v)}</b> of ${fmt(b)}</span><div class="bar"><i style="width:${Math.min(100,v/b*100)}%"></i></div><span>${Math.round(v/b*100)}% <button class="secondary" style="padding:4px 8px" onclick="editBudget('${k}')">Edit</button></span></div>`}).join('');
+if(name==='Insights'){const top=Object.entries(map).sort((a,b)=>b[1]-a[1])[0];pageView.innerHTML=`<h1>Insights</h1><p class="sub">${monthName}</p><div class="stats"><div><span class="muted">Total</span><b>${fmt(total)}</b></div><div><span class="muted">Daily avg</span><b>${fmt(total/Math.max(1,now.getDate()))}</b></div><div><span class="muted">Top category</span><b>${top?top[0]:'—'}</b></div><div><span class="muted">Unknown</span><b>${fmt(map.Unknown||0)}</b></div></div><h3 style="margin-top:24px">Top expenses</h3>${[...m].sort((a,b)=>b.amount-a.amount).slice(0,5).map(x=>`<div class="budgetrow"><span>${x.note}</span><span>${x.category}</span><span></span><b>${fmt(x.amount)}</b></div>`).join('')||'<p>No data yet</p>'}`}
+if(name==='Trends'){pageView.innerHTML=`<h1>Category Spend Trend</h1><p class="sub">Category-wise spend over time</p><div><div style="display:flex;justify-content:space-between;align-items:center"><div></div>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><select id="trendMode" class="pill" onchange="catTrend()">
+<option value="day7">Day-wise · last 7 days</option><option value="day14">Day-wise · last 14 days</option><option value="day30">Day-wise · last 30 days</option><option value="day90">Day-wise · last 90 days</option>
+<option value="month3">Month-wise · last 3 months</option><option value="month6">Month-wise · last 6 months</option><option value="month12">Month-wise · last 12 months</option><option value="custom">Custom…</option></select>
+<span id="customTrend" style="display:none;gap:6px"><input id="customN" class="pill" type="number" min="1" max="365" value="21" style="width:80px" onchange="catTrend()">
+<select id="customUnit" class="pill" onchange="catTrend()"><option value="day">days</option><option value="month">months</option></select></span></span></div>
+<div id="catTrendTable" style="overflow:auto;margin-top:12px"></div></div>`;catTrend()}
+if(name==='Goals'){const goal=+localStorage.getItem('expenseGoal')||20000,inc=+localStorage.getItem(INC)||0,saved=Math.max(0,inc-total);pageView.innerHTML=`<h1>Goals</h1><p class="sub">Monthly savings goal</p><div class="big">${fmt(saved)} <span class="muted" style="font-size:16px">of ${fmt(goal)}</span></div><div class="bar"><i style="width:${Math.min(100,saved/goal*100)}%"></i></div><p><button class="primary" onclick="localStorage.setItem('expenseGoal',prompt('Savings goal ₹','${goal}')||${goal});showPage('Goals',document.querySelectorAll('.nav a')[5])">Edit goal</button></p><p class="muted">Set income on Dashboard first for accurate saved amount.</p>`}
+if(name==='Accounts'){const am={};m.forEach(x=>am[x.account]=(am[x.account]||0)+x.amount);pageView.innerHTML=`<h1>Accounts</h1><p class="sub">This month by account · click Edit to rename bank</p>`+accts.map((a,ai)=>`<div class="budgetrow"><span>${a}</span><span class="amt">${m.filter(x=>x.account===a).length} entries</span><div class="bar"><i style="width:${total?(am[a]||0)/total*100:0}%"></i></div><b>${fmt(am[a]||0)}</b> <button class="secondary" style="padding:4px 8px" onclick="editAccount(${ai})">Edit</button></div>`).join('')}
+if(name==='Recurring'){const rec=JSON.parse(localStorage.getItem('expenseRecurring')||'[]');pageView.innerHTML=`<h1>Recurring</h1><p class="sub">Rent, subscriptions, bills</p>${rec.map((r,i)=>`<div class="budgetrow"><span>${r.name}</span><span>Day ${r.day}</span><span></span><b>${fmt(r.amount)}</b></div>`).join('')||'<p>No recurring items yet.</p>'}<p><button class="primary" onclick="addRecurring()">Add recurring</button></p>`}
+if(name==='Settings')pageView.innerHTML=`<h1>Settings</h1><p class="sub">Prototype settings</p><p><button class="primary" onclick="income.click()">Edit monthly income</button></p><p><button class="secondary" onclick="exportCSV()">Export CSV</button> <button class="secondary" onclick="downloadTemplate()">Download CSV template</button></p>
+<h3>Bulk upload old entries</h3><p class="muted">CSV columns: Date,Amount,Category,Account,Mode,Note<br>Example: 2026-11-05,250,Food,Bank 1,UPI,momo</p>
+<p><input type="file" accept=".csv" onchange="importCSV(this)"></p>
+<p class="muted">Or paste lines, one per line: <b>2026-11-05 250 momo</b> or <b>250 momo</b> (today)</p>
+<textarea id="bulkText" rows="6" style="width:100%;padding:10px;border:1px solid #ccd8e6;border-radius:10px" placeholder="2026-11-05 250 momo&#10;2026-11-06 500 petrol cash"></textarea>
+<p><button class="primary" onclick="importBulkText()">Import pasted entries</button></p><h3>Google Sheet sync</h3><p class="muted">Paste Apps Script Web App URL + secret. Sync pushes all entries to Sheet, Pull replaces browser entries from Sheet.</p>
+<p><input id="syncUrl" class="pill" style="width:100%" placeholder="https://script.google.com/macros/s/.../exec" value="${localStorage.getItem('syncUrl')||(SYNC_URL.startsWith('http')?SYNC_URL:'')}"></p>
+<p><input id="syncSecret" class="pill" style="width:100%" placeholder="Secret key" value="${localStorage.getItem('syncSecret')||(SYNC_SECRET!=='PASTE_SECRET_HERE'?SYNC_SECRET:'')}"></p>
+<p><button class="primary" onclick="syncPush()">Sync to Google Sheet</button> <button class="secondary" onclick="syncPull()">Pull from Google Sheet</button></p><p><button class="secondary" onclick="if(confirm('Delete all entries?')){entries=[];localStorage.setItem(KEY,'[]');render();showPage('Settings',document.querySelectorAll('.nav a')[8])}">Reset entries</button></p>`;
+}
+function editBudget(k){const v=prompt(k+' monthly limit ₹',budget[k]);if(v!==null&&+v>=0){budget[k]=+v;localStorage.setItem('expenseBudgets',JSON.stringify(budget));render();showPage('Budgets',document.querySelectorAll('.nav a')[2])}}
+function addRecurring(){const name=prompt('Name, eg Netflix');if(!name)return;const amount=+prompt('Amount ₹')||0,day=+prompt('Day of month 1-31')||1;const rec=JSON.parse(localStorage.getItem('expenseRecurring')||'[]');rec.push({name,amount,day});localStorage.setItem('expenseRecurring',JSON.stringify(rec));showPage('Recurring',document.querySelectorAll('.nav a')[6])}
+
+function setMonth(v){if(!v)return;viewDate=new Date(v+'-02');monKey=v;monthName=viewDate.toLocaleString('en-IN',{month:'long',year:'numeric'});
+sub.textContent=`Here's a clear look at your money in ${monthName}.`;catMonth.textContent=monthName;heatMonth.textContent=monthName+' · Amount spent per day';heatMonth.textContent=monthName+' · Amount spent per day';totalLabel.textContent='Total Spent in '+viewDate.toLocaleString('en-IN',{month:'long'});render()}
+function searchTx(q){q=q.toLowerCase().trim();showPage('Transactions',document.querySelectorAll('.nav a')[1]);
+document.querySelectorAll('#pageView tbody tr').forEach(r=>r.style.display=!q||r.textContent.toLowerCase().includes(q)?'':'none')}
+function alerts(){const m=entries.filter(x=>x.date.startsWith(monKey)&&x.category!=='Transfer-excluded'),map={};m.forEach(x=>map[x.category]=(map[x.category]||0)+x.amount);
+const over=Object.entries(budget).filter(([k,b])=>(map[k]||0)>=b*.8).map(([k,b])=>`${k}: ${fmt(map[k]||0)} of ${fmt(b)} (${Math.round((map[k]||0)/b*100)}%)`);
+addMsg(over.length?'🔔 Budget alerts:<br>'+over.join('<br>'):'🔔 No budget alerts. All categories below 80% of limit.')}
+
+function setRange(){rangeFrom=fromDate.value;rangeTo=toDate.value;if(rangeFrom&&rangeTo){sub.textContent=`Showing ${rangeFrom} to ${rangeTo}.`;totalLabel.textContent='Total Spent in range'}render()}
+function clearRange(){rangeFrom=rangeTo='';fromDate.value=toDate.value='';setMonth(monthPicker.value)}
+
+function heatmapRender(daily){const max=Math.max(1,...daily),first=new Date(viewDate.getFullYear(),viewDate.getMonth(),1),offset=(first.getDay()+6)%7;
+let html='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:12px">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<b style="color:#6b7a8d">${d}</b>`).join('');
+for(let i=0;i<offset;i++)html+='<div></div>';
+daily.forEach((v,i)=>{const t=v/max,bg=v?`rgba(22,119,255,${.12+t*.78})`:'#eef2f7',fg=t>.55?'#fff':'#24344d',date=`${monKey}-${String(i+1).padStart(2,'0')}`;
+html+=`<button onclick="fromDate.value=toDate.value='${date}';setRange()" title="${date}" style="border:0;border-radius:8px;padding:9px 6px;background:${bg};color:${fg};cursor:pointer;text-align:left"><b>${i+1}</b><br>${v?fmt(v):'₹0'}</button>`});
+heatmap.innerHTML=html+'</div><p class="muted">Darker = higher spend. Click a day to filter dashboard to that date.</p>'}
+
+function catTrend(){const sel=document.getElementById('trendMode')?.value||'day7';customTrend.style.display=sel==='custom'?'flex':'none';
+let mode,n;if(sel==='custom'){mode=customUnit.value;n=Math.max(1,+customN.value||7)}else{mode=sel.startsWith('day')?'day':'month';n=+sel.replace(/\D/g,'')}
+let periods=[];
+if(mode==='day'){for(let i=n-1;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);periods.push({key:d.toISOString().slice(0,10),label:d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})})}}
+else{for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);periods.push({key:d.toISOString().slice(0,7),label:d.toLocaleDateString('en-IN',{month:'short',year:'2-digit'})})}}
+const rows=cats.filter(c=>c!=='Transfer-excluded').map(c=>{const vals=periods.map(p=>entries.filter(x=>x.category===c&&(mode==='day'?x.date===p.key:x.date.startsWith(p.key))).reduce((a,x)=>a+x.amount,0));
+return{c,vals,total:vals.reduce((a,b)=>a+b,0)}}).filter(r=>r.total>0).sort((a,b)=>b.total-a.total);
+const spark=vals=>{const max=Math.max(1,...vals),pts=vals.map((v,i)=>`${10+i/Math.max(1,vals.length-1)*150},${42-v/max*32}`).join(' ');
+const dots=vals.map((v,i)=>v?`<circle cx="${10+i/Math.max(1,vals.length-1)*150}" cy="${42-v/max*32}" r="3" fill="#1677ff"><title>${periods[i].label}: ${fmt(v)}</title></circle><text x="${10+i/Math.max(1,vals.length-1)*150}" y="${34-v/max*32}" font-size="9" text-anchor="middle" fill="#315f9f">${fmt(v)}</text>`:'').join('');
+return `<svg viewBox="0 0 170 52" style="width:170px;height:52px"><polyline points="${pts}" fill="none" stroke="#1677ff" stroke-width="2.5"/>${dots}</svg>`};
+catTrendTable.innerHTML=`<table><thead><tr><th>Category</th>${periods.map(p=>`<th>${p.label}</th>`).join('')}<th>Total</th><th>Direction</th></tr></thead><tbody>${
+rows.map(r=>{const first=r.vals.slice(0,Math.ceil(r.vals.length/2)).reduce((a,b)=>a+b,0),last=r.vals.slice(Math.ceil(r.vals.length/2)).reduce((a,b)=>a+b,0);
+const max=Math.max(1,...r.vals),W=periods.length*90,pts=r.vals.map((v,i)=>`${45+i*90},${58-v/max*38}`).join(' ');
+const overlay=`<div style="position:relative;min-width:${W}px;height:74px"><svg viewBox="0 0 ${W} 74" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:74px"><polyline points="${pts}" fill="none" stroke="#1677ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${r.vals.map((v,i)=>v?`<circle cx="${45+i*90}" cy="${58-v/max*38}" r="4" fill="#1677ff"><title>${periods[i].label}: ${fmt(v)}</title></circle>`:'').join('')}</svg><div style="display:grid;grid-template-columns:repeat(${periods.length},90px);position:relative">${r.vals.map(v=>`<span style="padding:4px 6px">${v?fmt(v):'—'}</span>`).join('')}</div></div>`;
+return `<tr><td><b>${r.c}</b></td><td colspan="${periods.length}" style="padding:0">${overlay}</td><td><b>${fmt(r.total)}</b></td><td>${last>first?'↑ Rising':last<first?'↓ Falling':'→ Flat'}</td></tr>`}).join('')||'<tr><td colspan="20">No data yet</td></tr>'}</tbody></table>`}
+
+function downloadTemplate(){const csv='Date,Amount,Category,Account,Mode,Note\n2026-11-05,250,Food,Bank 1,UPI,momo\n2026-11-06,500,Travel/Metro,Cash,Cash,petrol\n';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='expense-template.csv';a.click()}
+function addBulk(list){let added=0;list.forEach(x=>{if(x&&x.amount>0){entries.push(x);added++}});entries.sort((a,b)=>b.date.localeCompare(a.date));localStorage.setItem(KEY,JSON.stringify(entries));render();alert(added+' entries imported')}
+function importCSV(input){const f=input.files[0];if(!f)return;f.text().then(t=>{const lines=t.trim().split(/\r?\n/);lines.shift();
+addBulk(lines.map(line=>{const c=line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));return{date:c[0],amount:+c[1],category:c[2]||'Unknown',account:c[3]||'Bank 1',mode:c[4]||'UPI',note:c[5]||c[2]||'Expense'}}))})}
+function importBulkText(){const lines=bulkText.value.trim().split(/\n/).filter(Boolean);
+addBulk(lines.map(line=>{const dm=line.match(/(\d{4}-\d{2}-\d{2})/);const parsed=parse(line.replace(dm?dm[0]:'',''));if(parsed&&dm)parsed.date=dm[1];return parsed}))}
+
+function editAccount(i){const old=accts[i],v=prompt('Account name',old);if(!v||v===old)return;accts[i]=v;localStorage.setItem('expenseAccounts',JSON.stringify(accts));
+entries.forEach(x=>{if(x.account===old)x.account=v});localStorage.setItem(KEY,JSON.stringify(entries));render();showPage('Accounts',document.querySelectorAll('.nav a')[6])}
+
+async function syncPush(){localStorage.setItem('syncUrl',syncUrl.value.trim());localStorage.setItem('syncSecret',syncSecret.value.trim());
+try{const r=await fetch(syncUrl.value.trim(),{method:'POST',body:JSON.stringify({secret:syncSecret.value.trim(),action:'replace',entries})});const j=await r.json();alert(j.ok?j.count+' entries synced to Google Sheet':'Sync failed: '+(j.error||'check URL/secret'))}catch(e){alert('Sync failed. Check Web App URL and deployment access.')}}
+async function syncPull(){localStorage.setItem('syncUrl',syncUrl.value.trim());localStorage.setItem('syncSecret',syncSecret.value.trim());
+try{const r=await fetch(syncUrl.value.trim()+'?secret='+encodeURIComponent(syncSecret.value.trim()));const j=await r.json();if(!j.ok)throw 0;entries=j.entries;localStorage.setItem(KEY,JSON.stringify(entries));render();alert(entries.length+' entries pulled from Google Sheet')}catch(e){alert('Pull failed. Check Web App URL and secret.')}}
+
+function unlock(){const k=lockSecret.value.trim();if(!k){lockMsg.textContent='Enter secret code';return}
+const u=(localStorage.getItem('syncUrl')||SYNC_URL||'').trim();
+if(!u.startsWith('http')){lockMsg.textContent='Script link not added. Search SYNC_URL in HTML and paste /exec URL.';return}
+lockMsg.textContent='Checking…';
+window.__unlockCb=j=>{if(!j.ok){lockMsg.textContent='Wrong secret code';return}
+localStorage.setItem('syncSecret',k);entries=j.entries;localStorage.setItem(KEY,JSON.stringify(entries));lock.style.display='none';render();
+addMsg('Unlocked ✓ '+entries.length+' entries loaded from Google Sheet.')};
+const sc=document.createElement('script');sc.src=u+'?secret='+encodeURIComponent(k)+'&callback=__unlockCb';
+sc.onerror=()=>lockMsg.textContent='Could not reach script. Redeploy Apps Script new version, then try.';
+document.body.appendChild(sc);setTimeout(()=>{if(lock.style.display!=='none'&&lockMsg.textContent==='Checking…')lockMsg.textContent='No response. In Apps Script: Deploy → Manage deployments → Edit → New version → Deploy.'},8000)}
+function toggleChat(hide){document.querySelector('.chat').classList.toggle('hidden',hide);document.querySelector('.app').style.gridTemplateColumns=hide?'210px 1fr':'210px 1fr 340px';showChat.style.display=hide?'block':'none'}
+addMsg(`Hi Pranab! Type raw expense like <b>100 momo</b>. I’ll guess category and ask you to confirm before saving.`);render();
+</script></body></html>
